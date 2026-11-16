@@ -123,7 +123,7 @@ addEventListener('resize', () => setTimeout(hm7Fit, 300)); addEventListener('ori
 { const _fit2 = hm7Fit; hm7Fit = function () { _fit2(); try { if (SCREEN !== 'menu') return; const m = ui().querySelector('.m2'), hm = m && m.querySelector('.hm7'), hi = m && m.querySelector('.hi7'), ln = m && m.querySelector('.ln7'); if (!hm || !hi || !ln) return;
     const st = $('#stage'), sr = st.getBoundingClientRect(), k = sr.width / (st.offsetWidth || 1); if (!k) return; const bx = sbx;
     const L = bx(ln), R = ['.ip7', '.pl7'].map(s => m.querySelector(s)).filter(Boolean).map(bx), tops = ['.m2prof', '.m2cur', '.set7'].map(s => m.querySelector(s)).filter(Boolean).map(bx);
-    const left = L.r + 150, right = Math.min(...R.map(b => b.l)) - 30, Hd = st.offsetHeight, aw = right - left, iw = Math.max(300, Math.min(540, aw * .46)), gap = 140;
+    const tight = st.offsetWidth < 1850, left = L.r + (tight ? 122 : 150), right = Math.min(...R.map(b => b.l)) - (tight ? 20 : 30), Hd = st.offsetHeight, aw = right - left, iw = Math.max(300, Math.min(540, aw * (tight ? .4 : .46))), gap = tight ? 122 : 140;
     let top = Math.max(118, ...tops.filter(b => b.r > left && b.l < right).map(b => b.b + 14)); const lg = m.querySelector('.m2logo'); if (lg && getComputedStyle(lg.parentElement).display !== 'none') { const g = bx(lg); if (g.r > left && g.l < right) top = Math.max(top, g.b + 8); }
     const ah = Hd - 36 - top, ch = Math.max(230, Math.min(640, ah * .96, (aw - iw - gap) / .86)), cw = ch * .86, gw = cw + gap + iw, gl = (left + right) / 2 - gw / 2, ty = top + (ah - ch) / 2;
     Object.assign(hm.style, { left: Math.round(gl + cw / 2) + 'px', top: Math.round(ty) + 'px', height: Math.round(ch) + 'px', bottom: 'auto' }); hm.classList.toggle('sm', ch < 470);
@@ -149,3 +149,21 @@ addEventListener('resize', () => setTimeout(hm7Fit, 300)); addEventListener('ori
   h = h.replace(/<div class="col" style="width:100%;gap:8px">(?:<div class="row">[\s\S]*?<\/div><\/div>){3}<\/div>/, '');
   h = h.replace(/<div class="pn grow row sub"[^>]*><img class="ici[^>]*>\s*Survis à[^<]*<\/div>/, '');
   return h; }; }
+
+/* ================= v7.7 : sur PC, le vrai clavier écrit dans le clavier du jeu (pseudo, ami, message) ================= */
+document.addEventListener('keydown', e => { if (!VK || !$('#vkb')) return; e.stopPropagation(); if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key, press = n => { const b = $('#vkb').querySelector('[data-k="' + n + '"]'); if (b) b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); };
+  if (k === 'Enter') { e.preventDefault(); return press('ok'); } if (k === 'Escape') { e.preventDefault(); return press('cancel'); } if (k === 'Backspace') { e.preventDefault(); return press('del'); }
+  if (k.length !== 1 || !/[\p{L}\p{N} '!?_-]/u.test(k)) return; e.preventDefault(); if (VK.v.length >= VK.max) { snd('err'); return; } if (k === ' ' && (!VK.v.length || VK.v.endsWith(' '))) return;
+  VK.v += VK.caps ? k.toUpperCase() : k; VK.up = false; snd('click', k.toUpperCase()); vkDraw(); }, true);
+
+/* ================= v7.7 : confort sur PC (Itch.io) — touches en majuscule, chiffres, Échap, flèches qui ne font plus défiler la page ================= */
+{ const PCK = { J: 'a', K: 'b', L: 'c', U: 'u', 1: 'a', 2: 'b', 3: 'c', 4: 'u', '&': 'a', 'é': 'b', '"': 'c', "'": 'u' };
+  try { if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.documentElement.classList.add('kb'); } catch (e) { }
+  addEventListener('keydown', e => { if (VK) return; const k = e.key; document.documentElement.classList.add('kb');
+    if (SCREEN === 'game' && [' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(k)) e.preventDefault();
+    if (k.length === 1 && k !== k.toLowerCase()) KEYS[k.toLowerCase()] = 1;
+    if (!G || SCREEN !== 'game' || e.repeat) return;
+    if (k === 'Escape' || k === 'p' || k === 'P') { e.preventDefault(); try { if (G.state === 'play') ACT.pause(); else if (G.state === 'pause') ACT.resume(); } catch (x) { } return; }
+    if (G.state === 'play' && PCK[k]) skill(PCK[k]); });
+  addEventListener('keyup', e => { const k = e.key; if (k.length === 1) { KEYS[k.toLowerCase()] = 0; KEYS[k.toUpperCase()] = 0; } });
+  addEventListener('blur', () => { for (const k in KEYS) KEYS[k] = 0; }); }

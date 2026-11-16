@@ -1,6 +1,6 @@
 'use strict';
 let W = 1672, H = 941;
-let AR = 1300; const VERSION = 'mobile 7.6', BUILD = '76';
+let AR = 1300; const VERSION = 'mobile 7.7', BUILD = '77';
 const $ = s => document.querySelector(s);
 const ic = (n, cls) => `<img class="ici ${cls || ''}" src="img/ic/${n}.webp" draggable="false" alt="">`;
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -308,6 +308,11 @@ const upCost = l => 100 * (l + 1);
 /* notes de version : affichées une fois après chaque mise à jour, et consultables dans les Réglages. La plus récente en premier. */
 const MAPS = ['Sanctuaire astral', 'Forêt enchantée', 'Désert solaire', 'Glacier éternel', 'Volcan de braise', 'Grotte de cristal', 'Cimetière des ombres', 'Jardin céleste', 'Abysses marins', 'Nébuleuse d’Orion', 'Système solaire', 'Mer de la Tranquillité', 'Planète rouge', 'Anneaux de Saturne', 'Horizon du trou noir', 'Station Éclipse', 'Comète de glace'];
 const PATCH = [
+  { v: '7.7', date: '16 novembre 2026', title: 'Jouable sur PC', items: [
+    { img: 'ic/swords.webp', t: 'Clavier sur PC', d: 'Déplace-toi avec ZQSD ou les flèches, lance tes compétences avec J, K, L, U (ou 1, 2, 3, 4) et esquive avec Espace. Les touches sont rappelées sur les boutons.' },
+    { img: 'ic/shield.webp', t: 'Pause avec Échap', d: 'Échap met la partie en pause et la reprend.' },
+    { img: 'ic/star.webp', t: 'Pseudo au clavier', d: 'Sur PC, tu tapes ton pseudo et tes messages avec ton vrai clavier, Entrée pour valider.' },
+    { img: 'ic/crown.webp', t: 'Accueil plus grand sur PC', d: 'Le portrait et la fiche du gardien prennent plus de place sur les écrans d’ordinateur.' } ] },
   { v: '7.6', date: '14 novembre 2026', title: 'Accueil réparé téléphone tenu droit', items: [
     { img: 'ic/star.webp', t: 'Plus de chevauchements', d: 'Quand le téléphone est tenu droit, l’accueil se place enfin correctement : portrait, fiche, boutons de mode et JOUER ne se marchent plus dessus.' },
     { img: 'ic/shield.webp', t: 'Petites corrections', d: 'Le jeu ne cherche plus à charger un ancien modèle de monstre qui n’existe plus.' } ] },

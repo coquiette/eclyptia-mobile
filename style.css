@@ -2245,3 +2245,9 @@ img{image-rendering:auto;-webkit-user-drag:none}
 .body .col.grow > .row > .btn.big{flex:1;max-width:none}
 .pn.col:has(> .heroshow){justify-content:center;gap:16px!important}
 .pn.col > .heroshow{width:250px!important;height:250px!important}
+/* ===== v7.7 : rappel des touches sur PC ===== */
+html.kb #ba::before,html.kb #bb::before,html.kb #bc::before,html.kb #bu::before,html.kb #bd::before{position:absolute;left:-4px;top:-6px;z-index:6;min-width:34px;height:34px;padding:0 8px;border-radius:10px;background:#150a2e;box-shadow:0 0 0 3px #ffd45e;color:#ffe9a8;font-size:20px;font-weight:800;line-height:34px;text-align:center;pointer-events:none}
+html.kb #ba::before{content:'J'}html.kb #bb::before{content:'K'}html.kb #bc::before{content:'L'}html.kb #bu::before{content:'U'}html.kb #bd::before{content:'ESPACE';font-size:15px}
+.nar .pl7,.nar .ip7{width:390px}
+html.kb #ba::before,html.kb #bb::before,html.kb #bc::before,html.kb #bu::before,html.kb #bd::before{left:50%;top:auto;bottom:4px;transform:translateX(-50%);min-width:44px;height:40px;border-radius:12px;font-size:28px;line-height:40px;background:#150a2ee6}
+html.kb #bd::before{font-size:17px}
