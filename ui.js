@@ -74,7 +74,7 @@ const SCR = {
     return head('BOUTIQUE') + `<div class="body"><div class="grid grow" style="grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)">${BOOSTS.map(b => `<div class="pn col shopc bcard">
       <img class="bimg" src="img/tx/${b.ic}.webp" draggable="false" alt=""><div class="ribbon">${b.n}</div><div class="sub" style="font-size:23px">${b.d}</div>
       <button class="btn ${S.prisms < b.cost ? 'gray' : ''}" data-a="buyBoost" data-v="${b.id}">ACHETER ${b.cost} ${ic('prism')}</button><b class="bstock">${S.boost[b.id] || 0}</b></div>`).join('')}</div>
-      <div class="pn col shopc orbp" style="width:380px"><div class="orbrow">${orbImg(0, 's')}${orbImg(1, 's')}${orbImg('myst', 'b')}${orbImg(2, 's')}${orbImg(3, 's')}</div><div class="ribbon">Constellations</div><div class="sub">4 étoiles à choisir par booster. La couleur de l'étoile donne la rareté du TOX… ou une tenue rare.</div><button class="btn ${S.orbs > 0 ? '' : 'gray'}" data-a="orb">OUVRIR (${S.orbs || 0})</button><button class="btn vio" data-a="buyOrb">ACHETER 80 ${ic('prism')}</button></div></div>`;
+      <div class="pn col shopc orbp" style="width:380px"><div class="orbrow">${orbImg(0, 's')}${orbImg(1, 's')}${orbImg('myst', 'b')}${orbImg(2, 's')}${orbImg(3, 's')}</div><div class="ribbon">Constellations</div><div class="sub">4 étoiles à choisir par booster. La couleur de l'étoile donne la rareté du TOX… ou une tenue rare.</div><button class="btn ${S.orbs > 0 ? '' : 'gray'}" data-a="orb">OUVRIR (${S.orbs || 0})</button><button class="btn vio" data-a="buyOrbP">ACHETER 80 ${ic('prism')}</button></div></div>`;
   },
   quests() {
     dayCheck();

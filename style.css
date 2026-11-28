@@ -2251,3 +2251,6 @@ html.kb #ba::before{content:'J'}html.kb #bb::before{content:'K'}html.kb #bc::bef
 .nar .pl7,.nar .ip7{width:390px}
 html.kb #ba::before,html.kb #bb::before,html.kb #bc::before,html.kb #bu::before,html.kb #bd::before{left:50%;top:auto;bottom:4px;transform:translateX(-50%);min-width:44px;height:40px;border-radius:12px;font-size:28px;line-height:40px;background:#150a2ee6}
 html.kb #bd::before{font-size:17px}
+/* ===== v7.8 : noms des cartes de la boutique en entier (2 lignes max, plus de « … ») ===== */
+.s3g.g4 .s3e>b,.s3e>b{white-space:normal;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:27px;line-height:1.05;min-height:2.1em;align-content:center}
+.s3g.g4 .s3e small{font-size:19px;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

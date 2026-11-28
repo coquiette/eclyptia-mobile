@@ -1,6 +1,6 @@
 'use strict';
 let W = 1672, H = 941;
-let AR = 1300; const VERSION = 'mobile 7.7', BUILD = '77';
+let AR = 1300; const VERSION = 'mobile 7.8', BUILD = '78';
 const $ = s => document.querySelector(s);
 const ic = (n, cls) => `<img class="ici ${cls || ''}" src="img/ic/${n}.webp" draggable="false" alt="">`;
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -308,6 +308,10 @@ const upCost = l => 100 * (l + 1);
 /* notes de version : affichées une fois après chaque mise à jour, et consultables dans les Réglages. La plus récente en premier. */
 const MAPS = ['Sanctuaire astral', 'Forêt enchantée', 'Désert solaire', 'Glacier éternel', 'Volcan de braise', 'Grotte de cristal', 'Cimetière des ombres', 'Jardin céleste', 'Abysses marins', 'Nébuleuse d’Orion', 'Système solaire', 'Mer de la Tranquillité', 'Planète rouge', 'Anneaux de Saturne', 'Horizon du trou noir', 'Station Éclipse', 'Comète de glace'];
 const PATCH = [
+  { v: '7.8', date: '28 novembre 2026', title: 'Boutique corrigée', items: [
+    { img: 'ic/prism.webp', t: 'Pack étoile en prismes réparé', d: 'Acheter le pack étoile à 80 prismes retirait à tort 2 000 pièces d’or. Il retire maintenant seulement 80 prismes.' },
+    { img: 'ic/coin.webp', t: 'Deux packs bien séparés', d: 'Dans Boosts, un pack se paie en pièces d’or, l’autre en prismes, et c’est écrit sur chaque carte.' },
+    { img: 'ic/star.webp', t: 'Noms en entier', d: 'Les noms des boosts ne sont plus coupés avec des « … » dans la boutique.' } ] },
   { v: '7.7', date: '16 novembre 2026', title: 'Jouable sur PC', items: [
     { img: 'ic/swords.webp', t: 'Clavier sur PC', d: 'Déplace-toi avec ZQSD ou les flèches, lance tes compétences avec J, K, L, U (ou 1, 2, 3, 4) et esquive avec Espace. Les touches sont rappelées sur les boutons.' },
     { img: 'ic/shield.webp', t: 'Pause avec Échap', d: 'Échap met la partie en pause et la reprend.' },
