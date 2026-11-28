@@ -1,6 +1,6 @@
 'use strict';
 let W = 1672, H = 941;
-let AR = 1300; const VERSION = 'mobile 7.8', BUILD = '78';
+let AR = 1300; const VERSION = 'mobile 7.9', BUILD = '79';
 const $ = s => document.querySelector(s);
 const ic = (n, cls) => `<img class="ici ${cls || ''}" src="img/ic/${n}.webp" draggable="false" alt="">`;
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -308,6 +308,9 @@ const upCost = l => 100 * (l + 1);
 /* notes de version : affichées une fois après chaque mise à jour, et consultables dans les Réglages. La plus récente en premier. */
 const MAPS = ['Sanctuaire astral', 'Forêt enchantée', 'Désert solaire', 'Glacier éternel', 'Volcan de braise', 'Grotte de cristal', 'Cimetière des ombres', 'Jardin céleste', 'Abysses marins', 'Nébuleuse d’Orion', 'Système solaire', 'Mer de la Tranquillité', 'Planète rouge', 'Anneaux de Saturne', 'Horizon du trou noir', 'Station Éclipse', 'Comète de glace'];
 const PATCH = [
+  { v: '7.9', date: '28 novembre 2026', title: 'Accueil corrigé', items: [
+    { img: 'ic/crown.webp', t: 'Cadre des tenues mythiques', d: 'Avec une tenue mythique, le portrait de l’accueil garde son cadre doré et gagne un contour lumineux.' },
+    { img: 'ic/star.webp', t: 'Compétences lisibles', d: 'Les noms des 4 compétences sous la fiche du gardien ne se collent plus entre eux.' } ] },
   { v: '7.8', date: '28 novembre 2026', title: 'Boutique corrigée', items: [
     { img: 'ic/prism.webp', t: 'Pack étoile en prismes réparé', d: 'Acheter le pack étoile à 80 prismes retirait à tort 2 000 pièces d’or. Il retire maintenant seulement 80 prismes.' },
     { img: 'ic/coin.webp', t: 'Deux packs bien séparés', d: 'Dans Boosts, un pack se paie en pièces d’or, l’autre en prismes, et c’est écrit sur chaque carte.' },
